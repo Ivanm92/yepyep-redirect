@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YepYep - Apertura App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: #333;
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fallback {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #eee;
+        }
+        
+        .fallback a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">♥Y</div>
+        <h1>Apertura YepYep...</h1>
+        <p>Stiamo aprendo l'app YepYep per confermare il consenso.</p>
+        
+        <div class="spinner"></div>
+        
+        <div class="fallback">
+            <p style="font-size: 14px; margin-bottom: 16px;">
+                L'app non si apre?
+            </p>
+            <a href="#" id="manualOpen" class="btn">Apri Manualmente</a>
+            <p style="font-size: 12px; margin-top: 16px; color: #999;">
+                Oppure <a href="https://apps.apple.com/app/yepyep/id123456789">scarica l'app</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Get code from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        
+        if (code) {
+            // Construct deep link
+            const deepLink = `yepyep://consent?code=${code}`;
+            
+            // Try to open app immediately
+            window.location.href = deepLink;
+            
+            // Fallback: if still on page after 2 seconds, show manual button
+            setTimeout(() => {
+                document.getElementById('manualOpen').href = deepLink;
+            }, 2000);
+            
+            // Also try opening after a short delay (iOS workaround)
+            setTimeout(() => {
+                window.location.href = deepLink;
+            }, 500);
+        } else {
+            // No code provided, redirect to home
+            document.querySelector('.container').innerHTML = `
+                <div class="logo">♥Y</div>
+                <h1>Link non valido</h1>
+                <p>Questo link non contiene un codice valido.</p>
+                <a href="https://yepyep.it" class="btn">Vai al sito</a>
+            `;
+        }
+    </script>
+</body>
+</html>
